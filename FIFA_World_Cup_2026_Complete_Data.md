@@ -772,7 +772,7 @@
 | 39 | 6月21日 | 22:00 | H | 沙特阿拉伯 | 佛得角 | AT&T Stadium |
 | 40 | 6月22日 | 01:00 | H | 西班牙 | 乌拉圭 | NRG Stadium |
 | 41 | 6月22日 | 17:00 | I | 挪威 | 洲际季后赛2胜者 | Arrowhead Stadium |
-| 42 | 6月22日 | 19:00 | I | 法国 | 塞内加尔 | MetLife Stadium |
+| 42 | 6月22日 | 19:00 | I | **法国 3-1 塞内加尔** | | MetLife Stadium |
 | 43 | 6月22日 | 22:00 | J | 阿尔及利亚 | 约旦 | Hard Rock Stadium |
 | 44 | 6月23日 | 01:00 | J | 阿根廷 | 奥地利 | Lincoln Financial Field |
 
