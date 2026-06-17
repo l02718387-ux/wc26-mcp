@@ -1,0 +1,195 @@
+{
+  "_comment": "WC26-MCP 外部 API 配置文件。用户可在此添加自己的 API Key 和配置。修改后无需重启 MCP，系统会自动读取。",
+  "version": "1.0.0",
+  "last_updated": "2026-06-17",
+
+  "apis": {
+    "football-data": {
+      "enabled": false,
+      "name": "football-data.org",
+      "description": "免费足球 API，覆盖世界杯、欧冠、五大联赛等12项赛事",
+      "docs_url": "https://www.football-data.org/documentation/quickstart",
+      "base_url": "https://api.football-data.org/v4",
+      "auth_type": "header",
+      "auth_header": "X-Auth-Token",
+      "api_key": "YOUR_API_KEY_HERE",
+      "rate_limit": "10 requests/minute",
+      "free_tier": true,
+      "endpoints": {
+        "competitions": "/competitions",
+        "matches": "/competitions/WC/matches",
+        "standings": "/competitions/WC/standings",
+        "teams": "/competitions/WC/teams",
+        "scorers": "/competitions/WC/scorers"
+      },
+      "supported_data": [
+        "fixtures",
+        "results",
+        "standings",
+        "scorers",
+        "team_info"
+      ]
+    },
+
+    "api-football": {
+      "enabled": false,
+      "name": "API-Football (api-sports.io)",
+      "description": "覆盖1200+联赛的足球 API，免费版100请求/天",
+      "docs_url": "https://www.api-football.com/documentation-v3",
+      "base_url": "https://v3.football.api-sports.io",
+      "auth_type": "header",
+      "auth_header": "x-apisports-key",
+      "api_key": "YOUR_API_KEY_HERE",
+      "rate_limit": "100 requests/day",
+      "free_tier": true,
+      "endpoints": {
+        "fixtures": "/fixtures",
+        "live": "/fixtures?live=all",
+        "standings": "/standings",
+        "players": "/players",
+        "teams": "/teams",
+        "odds": "/odds",
+        "injuries": "/injuries"
+      },
+      "supported_data": [
+        "fixtures",
+        "live_scores",
+        "standings",
+        "player_stats",
+        "lineups",
+        "odds",
+        "injuries",
+        "head_to_head"
+      ]
+    },
+
+    "thesportsdb": {
+      "enabled": false,
+      "name": "TheSportsDB",
+      "description": "社区驱动的体育数据库，覆盖617个足球联赛",
+      "docs_url": "https://www.thesportsdb.com/api.php",
+      "base_url": "https://www.thesportsdb.com/api/v1/json",
+      "auth_type": "api_key_in_url",
+      "api_key": "YOUR_API_KEY_HERE",
+      "rate_limit": "30 requests/minute",
+      "free_tier": true,
+      "endpoints": {
+        "events": "/eventsseason.php",
+        "event_details": "/lookupevent.php",
+        "teams": "/search_all_teams.php",
+        "players": "/lookup_all_players.php",
+        "tables": "/lookuptable.php"
+      },
+      "supported_data": [
+        "fixtures",
+        "results",
+        "team_info",
+        "player_info",
+        "standings"
+      ]
+    },
+
+    "sportmonks": {
+      "enabled": false,
+      "name": "Sportmonks",
+      "description": "企业级足球数据 API，世界杯需付费套餐",
+      "docs_url": "https://docs.sportmonks.com/football/welcome/getting-started",
+      "base_url": "https://api.sportmonks.com/v3/football",
+      "auth_type": "query_param",
+      "auth_param": "api_token",
+      "api_key": "YOUR_API_KEY_HERE",
+      "rate_limit": "取决于套餐",
+      "free_tier": false,
+      "endpoints": {
+        "fixtures": "/fixtures",
+        "live": "/fixtures/live",
+        "standings": "/standings",
+        "lineups": "/fixtures/{id}/lineups",
+        "events": "/fixtures/{id}/events",
+        "players": "/players",
+        "odds": "/odds"
+      },
+      "supported_data": [
+        "fixtures",
+        "live_scores",
+        "standings",
+        "lineups",
+        "match_events",
+        "player_stats",
+        "odds",
+        "webhooks"
+      ]
+    },
+
+    "thestatsapi": {
+      "enabled": false,
+      "name": "TheStatsAPI",
+      "description": "专业级足球数据，含xG、实时赔率等高级数据，7天免费试用",
+      "docs_url": "https://www.thestatsapi.com/docs",
+      "base_url": "https://api.thestatsapi.com/api",
+      "auth_type": "header",
+      "auth_header": "Authorization",
+      "auth_prefix": "Bearer ",
+      "api_key": "YOUR_API_KEY_HERE",
+      "rate_limit": "30 requests/minute (trial)",
+      "free_tier": false,
+      "endpoints": {
+        "matches": "/football/matches",
+        "match_timeline": "/football/matches/{id}/timeline",
+        "lineups": "/football/matches/{id}/lineups",
+        "stats": "/football/matches/{id}/stats",
+        "shotmap": "/football/matches/{id}/shotmap",
+        "odds": "/football/matches/{id}/odds",
+        "standings": "/football/standings"
+      },
+      "supported_data": [
+        "fixtures",
+        "live_scores",
+        "lineups",
+        "match_events",
+        "xG",
+        "shotmap",
+        "player_stats",
+        "team_stats",
+        "odds",
+        "historical_data"
+      ]
+    }
+  },
+
+  "settings": {
+    "default_api": "football-data",
+    "cache_enabled": true,
+    "cache_ttl_seconds": 300,
+    "timeout_seconds": 10,
+    "retry_attempts": 2,
+    "language": "zh"
+  },
+
+  "data_sources": {
+    "live_scores": {
+      "primary": "api-football",
+      "fallback": "football-data"
+    },
+    "standings": {
+      "primary": "football-data",
+      "fallback": "api-football"
+    },
+    "lineups": {
+      "primary": "api-football",
+      "fallback": "thestatsapi"
+    },
+    "odds": {
+      "primary": "thestatsapi",
+      "fallback": "api-football"
+    },
+    "player_stats": {
+      "primary": "api-football",
+      "fallback": "sportmonks"
+    },
+    "injuries": {
+      "primary": "api-football",
+      "fallback": null
+    }
+  }
+}

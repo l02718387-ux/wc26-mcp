@@ -17,6 +17,8 @@ import { news } from "./data/news.js";
 import { injuries } from "./data/injuries.js";
 import { tournamentOdds } from "./data/odds.js";
 
+import { registerApiTools } from "./api-tools.js";
+
 import type {
   Match,
   Team,
@@ -1918,6 +1920,10 @@ server.registerTool("get_bracket", {
     ],
   });
 });
+
+// ── Register external API tools ───────────────────────────────────
+
+registerApiTools(server);
 
 // ── Start server ────────────────────────────────────────────────────
 
